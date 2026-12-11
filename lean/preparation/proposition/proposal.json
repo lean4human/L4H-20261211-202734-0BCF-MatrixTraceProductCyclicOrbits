@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be any finite commutative ring with identity, $n$ any positive integer, $m$ any nonnegative integer, and $h$ any element of $R$. The matrices range over all square matrices of size $m$ over $R$. In size zero the unique matrix has trace zero.",
+      "id": "parameters",
+      "lean_fragment": "  ∀ (R : Type*) [CommRing R] [Finite R] (n m : ℕ) (h : R), 0 < n →\n    let M := Matrix (Fin m) (Fin m) R\n    letI : Fintype R := Fintype.ofFinite R\n    letI : DecidableEq R := Classical.decEq R\n    letI : Fintype M := Fintype.ofEquiv (Fin m → Fin m → R) (Equiv.refl M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M=\\operatorname{Mat}_m(R)$. For fixed $h\\in R$, let\n$$\nX_h=\\{(A_1,\\ldots,A_n)\\in M^n:\\operatorname{tr}(A_1\\cdots A_n)=h\\}.\n$$",
+      "id": "trace-carrier",
+      "lean_fragment": "    let M := Matrix (Fin m) (Fin m) R\n    letI : Fintype R := Fintype.ofFinite R\n    letI : DecidableEq R := Classical.decEq R\n    letI : Fintype M := Fintype.ofEquiv (Fin m → Fin m → R) (Equiv.refl M)\n    letI : DecidableEq M := Classical.decEq M",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cyclic group $C_n$ acts on $X_h$ with generator $(A_1,\\ldots,A_n)\\mapsto(A_n,A_1,\\ldots,A_{n-1})$. Indeed, $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$ over $R$.\n\nDetermine $|X_h/C_n|$. Establish the following exact count, in which $I_m$ is the identity matrix and $\\varphi$ is Euler's totient function. Index a matrix $T$ of natural numbers by $M$ in both coordinates and put",
+      "id": "cyclic-quotient",
+      "lean_fragment": "    letI : DecidableEq M := Classical.decEq M\n    let X := { word : List M // word.length = n ∧ Matrix.trace word.prod = h }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine $|X_h/C_n|$. Establish the following exact count, in which $I_m$ is the identity matrix and $\\varphi$ is Euler's totient function. Index a matrix $T$ of natural numbers by $M$ in both coordinates and put\n$$\nT_{B,C}=\\bigl|\\{A\\in M:BA=C\\}\\bigr|.\n$$",
+      "id": "transition-matrix",
+      "lean_fragment": "    let Orbit := Quot (fun a b : X => ∃ k : Fin n, b.val = a.val.rotate (n - k.val))\n    let transition : Matrix M M ℕ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then the proposed formula is\n$$\nn\\,|X_h/C_n|=\\sum_{d\\mid n}\\varphi(d)\n  \\sum_{\\substack{B\\in M\\\\\\operatorname{tr}(B^d)=h}}\n  (T^{n/d})_{I_m,B}.\n$$\nThe outer sum is over positive divisors, the power of $T$ uses ordinary matrix multiplication over the natural numbers, and the factor $n$ expresses exact division.",
+      "id": "divisor-count",
+      "lean_fragment": "      fun B C => Nat.card { A : M // B * A = C }\n    n * Nat.card Orbit =\n      Finset.sum n.divisors (fun d =>\n        d.totient * Finset.sum (Finset.univ : Finset M) (fun B =>",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1c0b661af8986543a415ffff914c58267ec33d83",
+  "reading": {
+    "en": {
+      "contribution": "The proposed target gives the exact count as a divisor sum. It combines the number of rotations of each order with a transition matrix that counts ordered matrix products by their final value.",
+      "credit": "Darij Grinberg and Peter Mao define the trace-product carrier and pose its cyclic orbit count. The transfer-matrix formula is the expression selected for this formalization.",
+      "motivation": "Count matrix words up to cyclic rotation when their ordered product is required to have a prescribed trace. Cyclic invariance of the trace makes the orbit count well defined.",
+      "statement": "Let $M=\\operatorname{Mat}_m(R)$. For fixed $h\\in R$, let\n$$\nX_h=\\{(A_1,\\ldots,A_n)\\in M^n:\\operatorname{tr}(A_1\\cdots A_n)=h\\}.\n$$\nThe cyclic group $C_n$ acts on $X_h$ with generator $(A_1,\\ldots,A_n)\\mapsto(A_n,A_1,\\ldots,A_{n-1})$. Indeed, $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$ over $R$.\n\nDetermine $|X_h/C_n|$. Establish the following exact count, in which $I_m$ is the identity matrix and $\\varphi$ is Euler's totient function. Index a matrix $T$ of natural numbers by $M$ in both coordinates and put\n$$\nT_{B,C}=\\bigl|\\{A\\in M:BA=C\\}\\bigr|.\n$$\nThen the proposed formula is\n$$\nn\\,|X_h/C_n|=\\sum_{d\\mid n}\\varphi(d)\n  \\sum_{\\substack{B\\in M\\\\\\operatorname{tr}(B^d)=h}}\n  (T^{n/d})_{I_m,B}.\n$$\nThe outer sum is over positive divisors, the power of $T$ uses ordinary matrix multiplication over the natural numbers, and the factor $n$ expresses exact division.",
+      "title": "Counting cyclic orbits of matrix tuples with prescribed product trace"
+    },
+    "zh": {
+      "contribution": "冻结命题用正因子上的加权和给出确切轨道数。每项结合相应阶数的旋转个数，以及按最终乘积分类计数的转移矩阵。",
+      "credit": "Darij Grinberg 与 Peter Mao 定义了给定乘积迹的矩阵元组并提出循环轨道计数问句。转移矩阵表达式是本次形式化选用的计数公式。",
+      "motivation": "给定有限交换环及矩阵有序乘积的迹，求满足该迹条件的矩阵元组在循环旋转下的轨道数。乘积迹的循环不变性保证这一作用封闭。",
+      "statement": "记 $M=\\operatorname{Mat}_m(R)$。固定 $h\\in R$，令\n$$\nX_h=\\{(A_1,\\ldots,A_n)\\in M^n:\\operatorname{tr}(A_1\\cdots A_n)=h\\}.\n$$\n循环群 $C_n$ 作用于 $X_h$，其生成元把 $(A_1,\\ldots,A_n)$ 送到 $(A_n,A_1,\\ldots,A_{n-1})$。这是因为在 $R$ 上有 $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$。\n\n求 $|X_h/C_n|$。证明下面的精确计数公式，其中 $I_m$ 是单位矩阵，$\\varphi$ 是欧拉函数。令自然数矩阵 $T$ 的行、列均以 $M$ 为指标，并定义\n$$\nT_{B,C}=\\bigl|\\{A\\in M:BA=C\\}\\bigr|.\n$$\n所求计数满足\n$$\nn\\,|X_h/C_n|=\\sum_{d\\mid n}\\varphi(d)\n  \\sum_{\\substack{B\\in M\\\\\\operatorname{tr}(B^d)=h}}\n  (T^{n/d})_{I_m,B}.\n$$\n外层求和遍历正因子，$T$ 的幂使用自然数上的普通矩阵乘法，等式左侧的因子 $n$ 表示整除后得到精确计数。",
+      "title": "给定矩阵乘积迹的循环轨道计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-202734-0BCF-MatrixTraceProductCyclicOrbits",
+  "review_scope": {
+    "boundary_cases": "Positive length includes length one. The size zero convention gives one empty matrix with trace zero and hence one orbit at trace zero and no orbits at every other trace.",
+    "correspondence": {
+      "conclusion": "The orbit count is given by dividing the displayed weighted divisor sum by the positive tuple length. The Lean equality expresses that division exactly in natural numbers.",
+      "correspondence": "The subgroup generated by the paper’s right shift is represented by all modular list shifts in the Lean relation. The divisor sum tests the trace of the repeated block product and uses the corresponding entry of a natural-number transition power.",
+      "definitions": "The frozen target uses a length and trace subtype of lists of square matrices. Its quotient identifies the rotations of those lists and its transfer matrix counts factors multiplied on the right.",
+      "hypotheses": "The ring is finite, commutative and unital. The tuple length is positive as in the cited rotation convention, the matrix size is a natural number and the trace value is an arbitrary ring element.",
+      "reviewer": "site-review-Xidw-1dQzl_4gcSX8vtl-aTufL7emFB6tAmueErfoi0",
+      "scope": "The review covers the matrix question in the paragraph after Definition Eleven dot One. Its formula is specific to the frozen formalization. The independently posed dihedral question has its own target and proof record.",
+      "source_statement": "The paragraph following Definition Eleven dot One in the fourth arXiv version asks for the number of cyclic orbits of tuples of matrices over a finite commutative ring with prescribed product trace."
+    },
+    "dependencies": "The Lean target imports Mathlib and uses finite matrices, lists, rotation, trace, natural cardinality and the Euler totient. The cited paper supplies the trace-carrier definition, right-shift convention and orbit-counting background.",
+    "domains": "The domains are the finite commutative base ring with identity, natural length and size, matrices indexed by the finite size on both axes, and lists of those matrices with the required length and trace.",
+    "nonvacuity": "Positive lengths over ordinary finite fields satisfy the assumptions, and at positive size a suitable diagonal matrix followed by identities realizes any chosen trace.",
+    "preparer": "site-publication-1c0b661af8986543a415ffff914c58267ec33d83",
+    "reviewer": "site-review-Xidw-1dQzl_4gcSX8vtl-aTufL7emFB6tAmueErfoi0",
+    "source_sha256": "98a0b0f1c609b2508f5026519a9f09d483ccd782e9d5727caa15799a282ed65a",
+    "target_digest": "4937797ff885182e20223d59f89d2e9895397d60573c495e92054c596520d493"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darij Grinberg",
+      "Peter Mao"
+    ],
+    "locator": "Section Eleven, Further directions, Definition Eleven dot One and the paragraph immediately following it, printed page thirty-two",
+    "path": "README.md",
+    "prior_credit": "Darij Grinberg and Peter Mao define the prescribed trace carrier and pose the cyclic orbit counting question. The transfer matrix expression is the formula selected for this formalization.",
+    "revision": "1c0b661af8986543a415ffff914c58267ec33d83",
+    "sha256": "98a0b0f1c609b2508f5026519a9f09d483ccd782e9d5727caa15799a282ed65a"
+  },
+  "source_digest": "98a0b0f1c609b2508f5026519a9f09d483ccd782e9d5727caa15799a282ed65a",
+  "sources": {
+    "README.md": {
+      "sha256": "98a0b0f1c609b2508f5026519a9f09d483ccd782e9d5727caa15799a282ed65a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type*) [CommRing R] [Finite R] (n m : ℕ) (h : R), 0 < n →\n    let M := Matrix (Fin m) (Fin m) R\n    letI : Fintype R := Fintype.ofFinite R\n    letI : DecidableEq R := Classical.decEq R\n    letI : Fintype M := Fintype.ofEquiv (Fin m → Fin m → R) (Equiv.refl M)\n    letI : DecidableEq M := Classical.decEq M\n    let X := { word : List M // word.length = n ∧ Matrix.trace word.prod = h }\n    let Orbit := Quot (fun a b : X => ∃ k : Fin n, b.val = a.val.rotate (n - k.val))\n    let transition : Matrix M M ℕ :=\n      fun B C => Nat.card { A : M // B * A = C }\n    n * Nat.card Orbit =\n      Finset.sum n.divisors (fun d =>\n        d.totient * Finset.sum (Finset.univ : Finset M) (fun B =>\n          if Matrix.trace (B ^ d) = h then (transition ^ (n / d)) 1 B else 0))\n",
+    "state": "preparing",
+    "target_digest": "4937797ff885182e20223d59f89d2e9895397d60573c495e92054c596520d493"
+  },
+  "target_id": "proposition"
+}

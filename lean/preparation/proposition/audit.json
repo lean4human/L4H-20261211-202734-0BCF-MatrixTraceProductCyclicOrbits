@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Length one is included. Size zero is included by the empty matrix convention, which makes the unique square matrix have trace zero.",
+      "clause": "parameters",
+      "conclusion": "For each admitted choice of parameters the same exact orbit equality is asserted. The Lean implication excludes length zero from the obligation.",
+      "definitions": "Both matrix axes use the same finite index type of size given by the natural matrix parameter. Finiteness of the ring supplies finite matrix entries.",
+      "dependencies": "The ring, natural numbers, finite coordinate types and square matrix structures come from Mathlib. The finite and decidable instances are derived from the parameters.",
+      "hypotheses": "Commutative ring and finite instances are required, and the hypothesis of positive length follows the cyclic action convention in Definition Two dot Three.",
+      "nonvacuity": "The hypotheses allow all positive lengths over the ring of two elements and all matrix sizes. A zero matrix word supplies a trace zero example.",
+      "quantifiers": "The target quantifies over every finite commutative ring with identity, every positive length, every natural matrix size, and every trace value in the ring.",
+      "scope_and_credit": "Grinberg and Mao specify commutative rings and ask for the count when the ring is finite. The unital ring and empty matrix conventions are explicit in the frozen formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the carrier is the set of individual matrices with the specified trace. In size zero it has one word at trace zero and is empty for other traces.",
+      "clause": "trace-carrier",
+      "conclusion": "This subtype is exactly the carrier of the rotation quotient on the left of the counting equation.",
+      "definitions": "The subtype requires the given length and equality of the trace of the list product with the prescribed value. List multiplication follows the tuple order.",
+      "dependencies": "The representation uses the Mathlib list length, ordered list product, matrix monoid and matrix trace over the given ring.",
+      "hypotheses": "The carrier imposes the length and trace restrictions simultaneously. All square matrices are eligible as entries, including singular matrices.",
+      "nonvacuity": "For positive size the prescribed trace is realized by a diagonal matrix with that value in one diagonal coordinate and zeros elsewhere, with identity matrices supplying the other factors.",
+      "quantifiers": "The carrier ranges over every length restricted list of the square matrices for the chosen ring and size, with the prescribed trace held fixed.",
+      "scope_and_credit": "The trace-product carrier is Definition Eleven dot One of Grinberg and Mao. The finite index and subtype representations are implementation choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero rotates left by the full list length and acts as the identity. At length one this is the sole index and every orbit is a singleton.",
+      "clause": "cyclic-quotient",
+      "conclusion": "The representatives give a bijection of orbit classes with the quotient used under natural cardinality on the left of the equation.",
+      "definitions": "A right shift by the index equals a left list rotation by the length minus that index. The quotient identifies exactly those words related by one such rotation.",
+      "dependencies": "The cyclic orbit interpretation uses the list rotation law and the trace identity over a commutative ring, with list length supplying the rotation modulus.",
+      "hypotheses": "The length equals the group order. The trace of a product of two square matrices is unchanged when their order is reversed, so a cyclic shift preserves eligibility.",
+      "nonvacuity": "Every eligible list is related to itself by index zero. Empty carriers still have an ordinary finite quotient of cardinality zero.",
+      "quantifiers": "Each exponent of the cyclic action is represented by exactly one natural-valued index below the positive length. The relation asserts the existence of such an index.",
+      "scope_and_credit": "The right rotation is the convention in Definition Two dot Three. The paragraph after Definition Eleven dot One uses trace cyclicity to obtain this action on the matrix carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In size zero the lone right factor maps the unique matrix to itself. The resulting transfer matrix has one row, one column and entry one.",
+      "clause": "transition-matrix",
+      "conclusion": "The Lean transition matrix uses the same row and column order as the textual display. Its powers use natural-number matrix multiplication.",
+      "definitions": "The coefficient at row B and column C is the natural cardinality of right factors producing C when multiplied on the right of B.",
+      "dependencies": "The entry definition uses the natural cardinality of a finite subtype. The transition product uses the Mathlib matrix monoid over the natural numbers.",
+      "hypotheses": "The index type is finite because both axes and the coefficient ring are finite. The factor relation uses matrix multiplication over the chosen ring.",
+      "nonvacuity": "Right multiplication by the identity maps any row index to itself. From the identity row there is exactly one right factor for each prescribed column.",
+      "quantifiers": "Every ordered pair of matrices in the common index set defines one coefficient. Each square matrix over the chosen ring and size is a possible right factor.",
+      "scope_and_credit": "The transfer matrix is introduced in the frozen formalization to supply the count requested by the original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length one the only divisor is one and the identity row of the transition counts each selected matrix once. At size zero the trace test selects the unique matrix precisely at trace zero.",
+      "clause": "divisor-count",
+      "conclusion": "The target asserts that the length times the natural cardinality of the orbit quotient equals the stated divisor sum. Exact division gives the requested orbit count.",
+      "definitions": "Each divisor gives an Euler totient weight and a power of the transition matrix with exponent the length divided by the divisor. Its initial row is the matrix identity.",
+      "dependencies": "Lemma Four dot One supplies the general orbit-counting background. The fixed-word and transition-power correspondences are the mathematical obligations for this particular divisor sum.",
+      "hypotheses": "The length is positive, each divisor is positive and the finite matrix index permits the inner sum. The trace filter uses the power of the selected matrix by that divisor.",
+      "nonvacuity": "For trace zero in size zero the left side is the positive length. The transition contributes one for each divisor and the totient weights sum to that length.",
+      "quantifiers": "The outer sum runs over the positive divisors of the length. The inner sum visits all matrices over the chosen ring and size and tests the prescribed trace condition.",
+      "scope_and_credit": "Grinberg and Mao ask for the number of matrix orbits in Section Eleven. The transfer-matrix divisor expression is the explicit answer selected for the frozen proposition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cf87b20f1330f8ac7919006d72d6b87afd3cdfb1a297eaef5ab537136d97ac76",
+  "repository": "lean4human/L4H-20261211-202734-0BCF-MatrixTraceProductCyclicOrbits",
+  "reviewer_operation": "site-review-Xidw-1dQzl_4gcSX8vtl-aTufL7emFB6tAmueErfoi0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Definition Eleven dot One on printed page thirty-two and its following paragraph cover the square matrices, ordered product, prescribed trace, cyclic action and orbit count over a finite commutative ring. Definition Two dot Three fixes positive length and the right shift. The frozen reading explains the unital and empty matrix conventions and credits the authors for the question. The finite transfer matrix and weighted divisor sum give the explicit count chosen for the same orbit set. The dedicated finite-group bracelet statement covers the separately posed dihedral question.",
+  "source_digest": "98a0b0f1c609b2508f5026519a9f09d483ccd782e9d5727caa15799a282ed65a",
+  "target_id": "proposition"
+}
