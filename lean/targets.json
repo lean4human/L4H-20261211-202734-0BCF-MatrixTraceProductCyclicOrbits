@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-202734-0BCF-MatrixTraceProductCyclicOrbits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M=\\operatorname{Mat}_m(R)$. For fixed $h\\in R$, let\n$$\nX_h=\\{(A_1,\\ldots,A_n)\\in M^n:\\operatorname{tr}(A_1\\cdots A_n)=h\\}.\n$$\nThe cyclic group $C_n$ acts on $X_h$ with generator $(A_1,\\ldots,A_n)\\mapsto(A_n,A_1,\\ldots,A_{n-1})$. Indeed, $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$ over $R$.\n\nDetermine $|X_h/C_n|$. Establish the following exact count, in which $I_m$ is the identity matrix and $\\varphi$ is Euler's totient function. Index a matrix $T$ of natural numbers by $M$ in both coordinates and put\n$$\nT_{B,C}=\\bigl|\\{A\\in M:BA=C\\}\\bigr|.\n$$\nThen the proposed formula is\n$$\nn\\,|X_h/C_n|=\\sum_{d\\mid n}\\varphi(d)\n  \\sum_{\\substack{B\\in M\\\\\\operatorname{tr}(B^d)=h}}\n  (T^{n/d})_{I_m,B}.\n$$\nThe outer sum is over positive divisors, the power of $T$ uses ordinary matrix multiplication over the natural numbers, and the factor $n$ expresses exact division.",
+          "title": "Counting cyclic orbits of matrix tuples with prescribed product trace",
+          "value": "An exact divisor sum for the cyclic orbit count of square matrix tuples with prescribed ordered product trace over every finite commutative ring. Its transition matrix depends on the ring and the matrix size alone."
+        },
+        "zh": {
+          "statement": "记 $M=\\operatorname{Mat}_m(R)$。固定 $h\\in R$，令\n$$\nX_h=\\{(A_1,\\ldots,A_n)\\in M^n:\\operatorname{tr}(A_1\\cdots A_n)=h\\}.\n$$\n循环群 $C_n$ 作用于 $X_h$，其生成元把 $(A_1,\\ldots,A_n)$ 送到 $(A_n,A_1,\\ldots,A_{n-1})$。这是因为在 $R$ 上有 $\\operatorname{tr}(AB)=\\operatorname{tr}(BA)$。\n\n求 $|X_h/C_n|$。证明下面的精确计数公式，其中 $I_m$ 是单位矩阵，$\\varphi$ 是欧拉函数。令自然数矩阵 $T$ 的行、列均以 $M$ 为指标，并定义\n$$\nT_{B,C}=\\bigl|\\{A\\in M:BA=C\\}\\bigr|.\n$$\n所求计数满足\n$$\nn\\,|X_h/C_n|=\\sum_{d\\mid n}\\varphi(d)\n  \\sum_{\\substack{B\\in M\\\\\\operatorname{tr}(B^d)=h}}\n  (T^{n/d})_{I_m,B}.\n$$\n外层求和遍历正因子，$T$ 的幂使用自然数上的普通矩阵乘法，等式左侧的因子 $n$ 表示整除后得到精确计数。",
+          "title": "给定矩阵乘积迹的循环轨道计数",
+          "value": "对任意有限交换环和任意指定的有序矩阵乘积迹，给出循环轨道数的精确因子和。转移矩阵仅依赖于基环和矩阵阶数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Darij Grinberg",
+          "Peter Mao"
+        ],
+        "locator": "Section Eleven, Further directions, Definition Eleven dot One and the paragraph immediately following it, printed page thirty-two",
+        "path": "README.md",
+        "prior_credit": "Darij Grinberg and Peter Mao define the prescribed trace carrier and pose the cyclic orbit counting question. The transfer matrix expression is the formula selected for this formalization.",
+        "revision": "1c0b661af8986543a415ffff914c58267ec33d83",
+        "sha256": "98a0b0f1c609b2508f5026519a9f09d483ccd782e9d5727caa15799a282ed65a"
+      },
+      "state": "preparing",
+      "target_digest": "4937797ff885182e20223d59f89d2e9895397d60573c495e92054c596520d493"
+    }
+  }
 }
